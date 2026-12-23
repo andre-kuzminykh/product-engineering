@@ -47,8 +47,8 @@ def page():
             tids[f'{i}.{j}'] = name
             li.append(f'<li id="t{i}-{j}"><span class="num">{i}.{j}</span><div><h3>{E(typo(name))}</h3><p>{E(typo(about))}</p>'
                       f'<p class="pic">Рисунок: {E(typo(pic))}</p>'
-                      f'<details><summary>Озвучка <span>{words(f"{i}.{j}")} {plural(words(f"{i}.{j}"), "слово", "слова", "слов")}, {clock(f"{i}.{j}")}</span></summary><div class="vo">'
-                      + ''.join(f'<p>{E(typo(q))}</p>' for q in VO[f"{i}.{j}"]) + '</div></details></div></li>')
+                      f'<details><summary>Озвучка <span>{words(f"{i}.{j}")} {plural(words(f"{i}.{j}"), "слово", "слова", "слов")}, {clock(f"{i}.{j}")}</span></summary><div class="vo"><div>'
+                      + ''.join(f'<p>{E(typo(q))}</p>' for q in VO[f"{i}.{j}"]) + '</div><button type="button" class="cp">Скопировать текст</button></div></details></div></li>')
         ff = FIG.get(i, [])
         plates = ''.join(f'<figure class="plate">{svg_inline(n)}<figcaption>{E(typo(X.CAP[n]))}</figcaption></figure>' for n in ff)
         cls = 'plates one' if len(ff) == 1 else 'plates'

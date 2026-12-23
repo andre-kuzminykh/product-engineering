@@ -63,7 +63,7 @@ summary:hover{text-decoration:underline;text-underline-offset:4px}
 summary span{font:500 14px var(--mono);color:var(--ink2)}
 .vo{padding:18px 22px 22px;margin:4px 0 6px;background:var(--panel);border-radius:14px}
 ol.t .vo p{margin:0;max-width:38em;font-size:18px;line-height:1.6}
-ol.t .vo p+p{margin-top:12px}
+ol.t .vo p+p{margin-top:12px}.vo button{margin-top:18px;background:var(--bg)}
 .cols{display:grid;gap:34px clamp(24px,4vw,56px);margin-top:34px}
 .cols h3{margin-bottom:10px}.cols ul,.fix{padding-left:1.15em}.cols li,.fix li{margin-top:10px}
 .strip{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;align-items:end}
@@ -112,7 +112,7 @@ ol.t .vo p+p{margin-top:12px}
  <h2>Восемьдесят тем, три программы</h2>
  <p class="lead">Выберите программу или сквозную линию. Каждая точка ведёт к своей теме.</p>
  <div class="routes" id="routes" role="group" aria-label="Программы и линии"></div>
- <svg id="map" role="img" aria-label="Карта тем: восемь рядов по десять точек, темы выбранной программы выделены"></svg>
+ <svg id="map" role="group" aria-label="Карта тем: восемь рядов по десять точек, темы выбранной программы выделены"></svg>
  <p id="about" aria-live="polite"></p>
  <button type="button" id="all">Раскрыть все тексты озвучки</button>
 </div></section>
@@ -169,6 +169,10 @@ function draw(){
 new ResizeObserver(draw).observe(map.parentNode);draw();
 $('all').onclick=e=>{open=!open;e.currentTarget.textContent=open?'Свернуть все тексты озвучки':'Раскрыть все тексты озвучки';
  document.querySelectorAll('ol.t details').forEach(d=>d.open=open)};
+document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const box=b.previousElementSibling;
+ try{await navigator.clipboard.writeText([...box.children].map(p=>p.textContent.replace(/\u00a0/g,' ')).join('\n\n'));b.textContent='Скопировано'}
+ catch{getSelection().selectAllChildren(box);b.textContent='Выделено, осталось скопировать'}
+ setTimeout(()=>b.textContent='Скопировать текст',2500)});
 }
 </script>
 </body></html>
