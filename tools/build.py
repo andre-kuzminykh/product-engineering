@@ -22,7 +22,7 @@ def plural(n, one, few, many):
 
 def figs():
     d = {}
-    for f in sorted(os.listdir(f'{ROOT}/build/svg')):
+    for f in sorted(os.listdir(f'{ROOT}/build/svg'), key=lambda f: [int(x) if x.isdigit() else 0 for x in f.split('-')[:2]]):
         if f.endswith('.svg'):
             d.setdefault(int(f.split('-')[0]), []).append(f[:-4])
     return d
