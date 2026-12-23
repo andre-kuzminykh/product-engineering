@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ИИ-разработка продуктов: план книги и озвучка</title>
+<meta name="claude:search" content="@@SEARCH@@">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0B0B10);--ink:light-dark(#0B0B10,#fff);--ink2:light-dark(#5E5B6B,#BDB9CC);--hair:light-dark(#D9D7E0,#3A3747);--panel:light-dark(#F5F4F8,#1B1924);--ai:light-dark(#8F00F5,#A033FF);--link:light-dark(#5B00A3,#C28AFF);--hu:light-dark(#EE9118,#F59A22);--code:light-dark(#6F6C7E,#7C798F);--mono:"JetBrains Mono",Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,7.2vw,88px);font-weight:900;line-height:.98;letter-spacing:-.035em}
+h2{font-size:clamp(32px,4.4vw,52px);font-weight:900;line-height:1.02;letter-spacing:-.03em}
+h3{font-size:20px;line-height:1.28;font-weight:700;letter-spacing:-.01em}
+p,ol,ul,figure{margin:0;padding:0}
+a{color:inherit}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ai);outline-offset:3px}
+.band{padding:clamp(40px,5.4vw,80px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.soft{background:var(--panel)}
+.mono{font:700 14px/1.4 var(--mono)}
+.hero{background:linear-gradient(180deg,#000 0%,#000 58%,#14003A 78%,#6A1A6E 93%,#D2482C 100%);color:#fff;padding-bottom:clamp(72px,9vw,132px)}
+.hero .in{display:grid;gap:40px clamp(28px,5vw,80px);align-items:center}
+.hero .mono{color:#BDB9CC}
+.hero h1{margin-top:18px}
+.hero .q{font-size:clamp(20px,2.5vw,30px);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-top:18px;text-wrap:balance}
+.hero .lead{color:#E9E6F2}
+.hero img{display:block;width:100%;max-width:400px;height:auto;box-shadow:0 24px 70px #000a}
+.facts{display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:32px;list-style:none}
+.facts b{display:block;font-size:44px;line-height:1;font-weight:900;letter-spacing:-.03em}
+.facts li{font-size:15px;line-height:1.4}
+.lead{max-width:42em;margin-top:18px}
+.routes{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 18px}
+button{min-height:44px;padding:0 18px;border:1.5px solid var(--hair);border-radius:22px;background:none;color:var(--ink);font:600 15px Inter,Arial,sans-serif;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#map{display:block;width:100%;height:auto}
+#map a:hover text{text-decoration:underline}
+#about{min-height:3.2em;margin:14px 0 18px;max-width:46em}
+nav{background:var(--bg);border-bottom:1px solid var(--hair)}
+nav .scroll{display:flex;align-items:center;gap:22px;overflow-x:auto;padding:0 max(5vw,16px);max-width:1384px;margin:auto}
+nav a{flex:none;padding:14px 0;font-size:15px;font-weight:600;text-decoration:none;line-height:20px}
+nav a:hover{color:var(--link)}
+.mod{border-top:1px solid var(--hair)}
+.mod .in{display:grid;gap:0 clamp(28px,5vw,72px);grid-template-areas:"h" "p" "l"}.mod header{grid-area:h}.mod .plates{grid-area:p;margin-top:32px}.mod ol{grid-area:l}
+.mod .mono{color:var(--ink2);margin-bottom:12px}
+.meta{margin:24px 0 0;display:grid;gap:10px;max-width:48em}
+.meta div{display:grid;grid-template-columns:8.4em minmax(0,1fr);gap:14px}
+.meta dt{color:var(--ink2)}.meta dd{margin:0}
+.plates{display:grid;gap:30px;align-self:start}
+.plate svg{display:block;width:100%;height:auto;outline:1px solid var(--hair)}
+.plate figcaption{margin-top:12px;font-size:14px;line-height:1.45;color:var(--ink2)}
+ol.t{list-style:none;margin-top:34px}
+ol.t li{display:grid;grid-template-columns:3.4em minmax(0,1fr);padding:20px 0;border-top:1px solid var(--hair)}
+ol.t .num{font:700 15px/26px var(--mono);color:var(--ink2)}
+ol.t p{margin-top:6px;max-width:41em}
+ol.t .pic{font-size:15px;color:var(--ink2)}
+summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:600;font-size:15px;color:var(--link);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:0;transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+summary:hover{text-decoration:underline;text-underline-offset:4px}
+summary span{font:500 14px var(--mono);color:var(--ink2)}
+.vo{padding:18px 22px 22px;margin:4px 0 6px;background:var(--panel);border-radius:14px}
+ol.t .vo p{margin:0;max-width:38em;font-size:18px;line-height:1.6}
+ol.t .vo p+p{margin-top:12px}
+.cols{display:grid;gap:34px clamp(24px,4vw,56px);margin-top:34px}
+.cols h3{margin-bottom:10px}.cols ul,.fix{padding-left:1.15em}.cols li,.fix li{margin-top:10px}
+.strip{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;align-items:end}
+.sp{display:flex;gap:2px}.sp i{display:block;width:36px;height:50px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--hair);padding:7px 6px}
+.sp i.d{background:var(--ai);box-shadow:none}
+.sp i.x::before{content:"";display:block;height:100%;background:repeating-linear-gradient(var(--code) 0 1.5px,transparent 1.5px 5.5px);opacity:.75}
+.sp i.s{background:linear-gradient(180deg,#000 40%,#6A1A6E 84%,#D2482C);box-shadow:none}
+.sp i.h{background:var(--hu);box-shadow:none}
+.key{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:20px;font-size:15px}
+.key span{display:inline-flex;gap:10px;align-items:center}.key .sp i{width:18px;height:25px;padding:4px 3px}
+.fix{max-width:56em;margin-top:28px}
+.sub{margin-top:44px}.two{max-width:none;margin-top:16px}.two li{margin:0 0 10px}
+.idx{list-style:none;columns:4 240px;column-gap:40px;margin-top:30px;font-size:15px}
+.idx li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--hair);break-inside:avoid}
+.idx span{flex:none}.idx a{display:inline-block;padding:2px 0;font:700 14px var(--mono);color:var(--link);text-decoration:none}.idx a:hover{text-decoration:underline}
+.src{columns:2 340px;column-gap:48px;margin-top:26px;padding-left:1.15em;font-size:15px}.src li{margin-bottom:10px;break-inside:avoid}
+.src a,.fix a,.cols a{text-underline-offset:3px}
+@media(max-width:560px){ol.t li,.meta div{grid-template-columns:minmax(0,1fr)}.meta div{gap:0}.vo{margin-inline:-6px;padding:16px}}
+@media(min-width:900px){
+ .hero .in{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+ .hero img{justify-self:end}
+ nav{position:sticky;top:0;z-index:2}
+ html{scroll-padding-top:49px}
+ .mod .in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;grid-template-areas:"p h" "p l"}.mod .plates{margin-top:0}
+ .plates.one{position:sticky;top:76px}
+ .cols.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .two{columns:2;column-gap:56px}.two li{break-inside:avoid}
+}
+@media(min-width:1180px){.cols.c4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){summary::before{transition:none}}
+</style></head><body>
+<header class="band hero"><div class="in">
+ <div>
+  <p class="mono">Библиотека Датаиста</p>
+  <h1>ИИ-разработка продуктов</h1>
+  <p class="q">Как создать работающий сервис без команды?</p>
+  <p class="lead">@@LEAD@@</p>
+  <ul class="facts">@@FACTS@@</ul>
+ </div>
+ <img src="cover.webp" width="793" height="1121" alt="Обложка книги «ИИ-разработка продуктов»">
+</div></header>
+<nav aria-label="Разделы"><div class="scroll">@@NAV@@</div></nav>
+<main>
+<section class="band soft" id="map-sec"><div class="in">
+ <h2>Восемьдесят тем, три программы</h2>
+ <p class="lead">Выберите программу или сквозную линию. Каждая точка ведёт к своей теме.</p>
+ <div class="routes" id="routes" role="group" aria-label="Программы и линии"></div>
+ <svg id="map" role="img" aria-label="Карта тем: восемь рядов по десять точек, темы выбранной программы выделены"></svg>
+ <p id="about" aria-live="polite"></p>
+ <button type="button" id="all">Раскрыть все тексты озвучки</button>
+</div></section>
+@@MODULES@@
+<section class="band soft" id="format"><div class="in">
+ <h2>Модуль на 24 страницах</h2>
+ <p class="lead">@@FORMATLEAD@@</p>
+ <div class="strip" aria-hidden="true">@@STRIP@@</div>
+ <div class="key"><span><b class="sp"><i class="s"></i></b>открытие модуля</span><span><b class="sp"><i class="d"></i></b>рисунок</span><span><b class="sp"><i class="x"></i></b>текст темы</span><span><b class="sp"><i class="h"></i></b>итоги, задание, чек-лист</span></div>
+ <h3 class="sub">Вступление, до первого модуля</h3>
+ <ul class="fix two">@@INTRO@@</ul>
+</div></section>
+<section class="band" id="index"><div class="in">
+ <h2>Где что искать</h2>
+ <ul class="idx">@@INDEX@@</ul>
+</div></section>
+<section class="band soft" id="review"><div class="in">
+ <h2>Проверка четырьмя взглядами</h2>
+ <p class="lead">@@REVIEWLEAD@@</p>
+ <div class="cols c4">@@REVIEW@@</div>
+</div></section>
+<section class="band" id="fixes"><div class="in">
+ <h2>Что исправлено в лекциях</h2>
+ <ul class="fix">@@FIXES@@</ul>
+</div></section>
+<section class="band soft" id="sources"><div class="in">
+ <h2>Источники</h2>
+ <ul class="src">@@SOURCES@@</ul>
+</div></section>
+</main>
+<script>
+{
+const D=@@DATA@@;
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+let cur=0,open=false;
+const el=(n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e};
+const routes=$('routes'),map=$('map');
+D.routes.forEach((r,i)=>{const b=document.createElement('button');b.type='button';b.textContent=r.name;b.onclick=()=>{cur=i;draw()};routes.append(b)});
+function draw(){
+ const w=map.parentNode.clientWidth,wide=w>=620,lab=wide?190:0,head=wide?0:22,row=wide?46:52,H=row*8+8;
+ const r=D.routes[cur],on=new Set(r.ids),x=t=>lab+(w-lab)*(t-.5)/10,y=m=>(m-.5)*row+head/2+3;
+ map.setAttribute('viewBox',`0 0 ${w} ${H}`);map.replaceChildren();
+ D.mods.forEach((m,i)=>{const a=el('a',{href:'#m'+(i+1)});a.append(el('rect',{x:0,y:i*row,width:wide?lab:w,height:wide?row:22,fill:'transparent'}));
+  a.append(el('text',{x:0,y:wide?y(i+1)+6:i*row+16,style:'fill:var(--ink)','font-size':wide?17:15,'font-weight':600},(i+1)+'. '+m));map.append(a)});
+ const pts=r.ids.map(id=>id.split('.').map(Number)).map(([m,t])=>[x(t),y(m)]);
+ if(r.line)map.append(el('polyline',{points:pts.map(p=>p.join()).join(' '),fill:'none',style:'stroke:var(--ai)','stroke-width':4,'stroke-linejoin':'round','stroke-linecap':'round'}));
+ for(let m=1;m<=8;m++)for(let t=1;t<=10;t++){const id=m+'.'+t,k=on.has(id);
+  const a=el('a',{href:'#t'+m+'-'+t,'aria-label':id+' '+D.t[id]});a.append(el('title',{},id+' '+D.t[id]));
+  a.append(el('circle',{cx:x(t),cy:y(m),r:15,fill:'transparent'}));
+  a.append(el('circle',{cx:x(t),cy:y(m),r:k?(on.size<80?10:8):4,style:'fill:'+(k?'var(--ai)':'var(--hair)')}));map.append(a)}
+ $('about').textContent=r.about;
+ [...routes.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));
+}
+new ResizeObserver(draw).observe(map.parentNode);draw();
+$('all').onclick=e=>{open=!open;e.currentTarget.textContent=open?'Свернуть все тексты озвучки':'Раскрыть все тексты озвучки';
+ document.querySelectorAll('ol.t details').forEach(d=>d.open=open)};
+}
+</script>
+</body></html>
