@@ -110,7 +110,7 @@ def faces():
     css = ''
     for (fam, weight), chars in sorted(USED.items()):
         opt = subset.Options(flavor='woff2', layout_features=['kern', 'liga', 'calt', 'ccmp', 'locl', 'tnum'])
-        font = ttLib.TTFont(f'{FONT_DIR}/{FILE[fam]}-{weight}.woff2')
+        font = ttLib.TTFont(f'{FONT_DIR}/{FILE[fam]}-{weight}.woff2', recalcTimestamp=False)
         sub = subset.Subsetter(opt)
         sub.populate(unicodes=map(ord, chars | {' '}))
         sub.subset(font)
