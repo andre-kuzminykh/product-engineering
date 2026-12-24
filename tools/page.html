@@ -29,7 +29,7 @@ a{color:inherit}a:focus-visible,button:focus-visible,summary:focus-visible{outli
 .facts{display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:32px;list-style:none}
 .facts b{display:block;font-size:44px;line-height:1;font-weight:900;letter-spacing:-.03em}
 .facts li{font-size:15px;line-height:1.4}
-.lead{max-width:42em;margin-top:18px}
+.lead{max-width:42em;margin-top:18px}.lead.after{margin-top:40px}
 .routes{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 18px}
 button{min-height:44px;padding:0 18px;border:1.5px solid var(--hair);border-radius:22px;background:none;color:var(--ink);font:600 15px Inter,Arial,sans-serif;cursor:pointer}
 button:hover{border-color:var(--ink)}
@@ -95,6 +95,7 @@ ol.t .vo p+p{margin-top:12px}.vo button{margin-top:18px;background:var(--bg)}
  .two{columns:2;column-gap:56px}.two li{break-inside:avoid}
 }
 @media(min-width:1180px){.cols.c4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){summary::before{transition:none}}
 </style></head><body>
@@ -132,9 +133,10 @@ ol.t .vo p+p{margin-top:12px}.vo button{margin-top:18px;background:var(--bg)}
  <ul class="idx">@@INDEX@@</ul>
 </div></section>
 <section class="band soft" id="review"><div class="in">
- <h2>Проверка четырьмя взглядами</h2>
+ <h2>Кто это проверял</h2>
  <p class="lead">@@REVIEWLEAD@@</p>
  <div class="cols c4">@@REVIEW@@</div>
+ <p class="lead after">@@REVIEWVOICE@@</p>
 </div></section>
 <section class="band" id="fixes"><div class="in">
  <h2>Что исправлено в лекциях</h2>

@@ -2,7 +2,7 @@
 """Собирает page/index.html и plan.md, пересчитывает число слов и время в voiceover/.
 Источники: data.py (темы), meta.py (программы, проверка, исправления), voice_sources.py, voiceover/m*.md.
 Сначала нужны рисунки: python3 tools/draw.py build/svg <папка шрифтов серии>"""
-import html, json, os, re, sys
+import glob, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from data import M, BOOK, SUB, SERIES
 import meta as X
@@ -63,7 +63,8 @@ def page():
     strip = '<span class="sp"><i class="s"></i><i class="x"></i></span>' + '<span class="sp"><i class="d"></i><i class="x"></i></span>' * 10 + '<span class="sp"><i class="h"></i><i class="h"></i></span>'
     assert strip.count('<i') == 24
     mins = round(sum(words(k) for k in VO) / 120)
-    facts = [('8', 'модулей'), ('80', 'тем и рисунков'), (str(mins), 'минут озвучки'), ('24', 'страницы на модуль')]
+    drawn = len(glob.glob(f'{ROOT}/infographics/*.svg'))
+    facts = [('8', 'модулей'), ('80', 'тем'), (str(mins), plural(mins, 'минута', 'минуты', 'минут') + ' озвучки'), (str(drawn), plural(drawn, 'рисунок', 'рисунка', 'рисунков') + ' из 80')]
     rep = {
       'SEARCH': E('План книги «ИИ-разработка продуктов» и тексты озвучки к восьмидесяти коротким роликам: 8 модулей по 10 тем, от поиска идеи до экономики продукта. У каждой темы есть название, суть, свой рисунок и готовый текст ведущего. На карте можно выбрать программу для университета, компании или команды. Оглавление, учебный план, программа курса, сценарии рилсов, агентная разработка.'),
       'LEAD': E(typo('План книги и роликов, от первой идеи до экономики продукта. Одна тема — это разворот книги, свой рисунок и готовый текст озвучки.')),
@@ -75,6 +76,7 @@ def page():
       'INTRO': ''.join(f'<li><b>{E(a)}.</b> {E(typo(b))}</li>' for a, b in X.INTRO),
       'INDEX': idx,
       'REVIEWLEAD': E(typo(X.REVIEW_LEAD)),
+      'REVIEWVOICE': E(typo(X.REVIEW_VOICE)),
       'REVIEW': ''.join(f'<div><h3>{E(a)}</h3><ul>{"".join(f"<li>{E(typo(t))}</li>" for t in b)}</ul></div>' for a, b in X.REVIEW),
       'FIXES': ''.join(f'<li><b>{E(a)}.</b> {E(typo(b))}' + (f' <a href="{E(u)}">Источник</a>' if u else '') + '</li>' for a, b, u in X.FIXES),
       'SOURCES': ''.join(f'<li><a href="{E(u)}">{E(a)}</a></li>' for a, u in X.SOURCES),
@@ -115,10 +117,11 @@ def plan():
         w(f'- **{n}.** {a}' + ('' if len(ids) == 80 else ' Темы: ' + ', '.join(ids) + '.'))
     w('\n<a id="index"></a>\n\n## Указатель: где что искать\n')
     w(' · '.join(f'{a}: {b.replace(" ", ", ")}' for a, b in sorted(X.INDEX, key=lambda q: (q[0][0].isascii(), q[0].lower()))) + '\n')
-    w('<a id="review"></a>\n\n## Проверка четырьмя взглядами\n')
+    w('<a id="review"></a>\n\n## Кто это проверял\n')
     w(X.REVIEW_LEAD + '\n')
     for a, b in X.REVIEW:
         w(f'**{a}**\n'); [w(f'- {t}') for t in b]; w('')
+    w(X.REVIEW_VOICE + '\n')
     w('<a id="fixes"></a>\n\n## Что исправлено в лекциях\n')
     for a, b, u in X.FIXES: w(f'- **{a}.** {b}' + (f' [Источник]({u})' if u else ''))
     w('\nМелочи:\n')
